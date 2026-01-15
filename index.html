@@ -2,18 +2,26 @@
 <html lang="en">
 <head>
 <script>
-  // If "Remember me" is active, keep session alive
-  if (localStorage.getItem("ivs_logged_in_remember") === "1") {
-    sessionStorage.setItem("ivs_logged_in", "1");
-  }
+  (function () {
+    const AUTH = "ivs_logged_in";
+    const REM  = "ivs_logged_in_remember";
+    const LOGOUT_FLAG = "ivs_logging_out";
 
-  // If logout animation is running, do NOT redirect yet
-  const isLoggingOut = sessionStorage.getItem("ivs_logging_out") === "1";
+    // If "Remember me" is active, restore session
+    if (localStorage.getItem(REM) === "1") {
+      sessionStorage.setItem(AUTH, "1");
+    }
 
-  if (!isLoggingOut && sessionStorage.getItem("ivs_logged_in") !== "1") {
-    location.href = "login.html";
-  }
+    // If logout animation is running, do NOT redirect yet
+    const isLoggingOut = sessionStorage.getItem(LOGOUT_FLAG) === "1";
+
+    // If not logged in, force redirect (replace prevents back-button bypass)
+    if (!isLoggingOut && sessionStorage.getItem(AUTH) !== "1") {
+      location.replace("./login.html");
+    }
+  })();
 </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Student Progress Report | Iqra Virtual School</title>
@@ -327,3 +335,4 @@
 
 </body>
 </html>
+
